@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#120018,#28003d,#000);
+height:100vh;
+overflow:hidden;
+color:white;
+}
+
+.screen{
+position:absolute;
+width:100%;
+height:100%;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+
+.active{
+display:flex;
+}
+
+.loader-ring{
+width:120px;
+height:120px;
+border:10px solid transparent;
+border-top:10px solid #ff00c8;
+border-right:10px solid #00e1ff;
+border-radius:50%;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+100%{
+transform:rotate(360deg);
+}
+}
+
+.loader-text{
+margin-top:25px;
+font-size:20px;
+color:#ff85ec;
+}
+
+.cake{
+position:relative;
+margin:40px 0;
+width:220px;
+height:120px;
+background:#8a4b00;
+border-radius:0 0 20px 20px;
+}
+
+.cake::before{
+content:'';
+position:absolute;
+top:-25px;
+left:0;
+width:220px;
+height:40px;
+background:#fff;
+border-radius:20px;
+}
+
+.candle{
+position:absolute;
+width:16px;
+height:55px;
+background:red;
+top:-75px;
+left:50%;
+transform:translateX(-50%);
+}
+
+.flame{
+display:none;
+position:absolute;
+width:20px;
+height:30px;
+background:gold;
+border-radius:50%;
+top:-98px;
+left:50%;
+transform:translateX(-50%);
+box-shadow:0 0 20px gold;
+animation:flicker .4s infinite alternate;
+}
+
+@keyframes flicker{
+from{transform:translateX(-50%) scale(1);}
+to{transform:translateX(-50%) scale(1.1);}
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:30px;
+background:#ff00c8;
+color:white;
+font-size:18px;
+cursor:pointer;
+box-shadow:0 0 20px #ff00c8;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.balloons{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:30px;
+}
+
+.balloon{
+width:90px;
+height:120px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+font-weight:bold;
+background:linear-gradient(#4de0ff,#005eff);
+animation:float 2s ease-in-out infinite;
+}
+
+@keyframes float{
+50%{
+transform:translateY(-15px);
+}
+}
+
+.card{
+background:white;
+color:black;
+padding:25px;
+border-radius:15px;
+width:90%;
+max-width:450px;
+border:5px solid hotpink;
+}
+
+.card h2{
+color:#ff00aa;
+margin-bottom:15px;
+}
+
+.final h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.hearts{
+position:absolute;
+width:100%;
+height:100%;
+overflow:hidden;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:rise 8s linear infinite;
+opacity:.8;
+}
+
+@keyframes rise{
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120px);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- LOADER -->
+<div id="loader" class="screen active">
+<div class="loader-ring"></div>
+<div class="loader-text">
+Crafting your special moment...
+</div>
+</div>
+
+<!-- CAKE -->
+<div id="cakePage" class="screen">
+<h1>🎂 Happy Birthday 🎂</h1>
+
+<div class="cake">
+<div class="candle"></div>
+<div class="flame" id="flame"></div>
+</div>
+
+<button onclick="lightCandle()">
+Light The Candle ✨
+</button>
+</div>
+
+<!-- BALLOONS -->
+<div id="balloonPage" class="screen">
+<h2>Pop All Balloons 🎈</h2>
+
+<div class="balloons">
+<div class="balloon" onclick="popBalloon(this)">You</div>
+<div class="balloon" onclick="popBalloon(this)">Are</div>
+<div class="balloon" onclick="popBalloon(this)">A</div>
+<div class="balloon" onclick="popBalloon(this)">Star ✨</div>
+</div>
+</div>
+
+<!-- MESSAGE -->
+<div id="messagePage" class="screen">
+<div class="card">
+<h2>A Special Message ❤️</h2>
+
+<p>
+May your day be filled with happiness,
+laughter, success, beautiful memories
+and endless love. Every dream you have
+deserves to come true.
+
+Happy Birthday! 🎂✨
+</p>
+
+<br>
+
+<button onclick="showFinal()">
+Next →
+</button>
+</div>
+</div>
+
+<!-- FINAL -->
+<div id="finalPage" class="screen final">
+<h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+<h2>You Are Amazing ❤️</h2>
+</div>
+
+<script>
+
+// floating hearts
+const hearts = document.getElementById("hearts");
+
+for(let i=0;i<20;i++){
+
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"%";
+h.style.animationDelay=Math.random()*8+"s";
+
+hearts.appendChild(h);
+}
+
+// loader
+setTimeout(()=>{
+switchPage("loader","cakePage");
+},3000);
+
+// candle
+function lightCandle(){
+
+document.getElementById("flame").style.display="block";
+
+setTimeout(()=>{
+switchPage("cakePage","balloonPage");
+},2000);
+
+}
+
+// balloons
+let popped=0;
+
+function popBalloon(el){
+
+el.style.visibility="hidden";
+popped++;
+
+if(popped===4){
+
+setTimeout(()=>{
+switchPage("balloonPage","messagePage");
+},1000);
+
+}
+
+}
+
+// final
+function showFinal(){
+
+switchPage("messagePage","finalPage");
+
+}
+
+// helper
+function switchPage(from,to){
+
+document.getElementById(from).classList.remove("active");
+document.getElementById(to).classList.add("active");
+
+}
+</script>
+
+</body>
+</html>
